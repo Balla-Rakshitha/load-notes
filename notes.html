@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Save and Load User Notes</title>
+</head>
+<body>
+
+    <h2>Save & Load User Notes</h2>
+
+    <!-- Textarea for entering notes -->
+    <textarea id="notes" cols="50" rows="10" placeholder="Write your notes here..."></textarea>
+    <br><br>
+
+    <!-- Buttons -->
+    <button id="saveBtn">Save Notes</button>
+    <button id="loadBtn">Load Notes</button>
+    <button id="clearBtn">Clear Notes</button>
+
+    <script>
+        // Selecting textarea and buttons
+        const notesArea = document.getElementById("notes");
+        const saveBtn = document.getElementById("saveBtn");
+        const loadBtn = document.getElementById("loadBtn");
+        const clearBtn = document.getElementById("clearBtn");
+
+        const STORAGE_KEY = "userNotes";  // Key to store notes in localStorage
+
+        // -------------------------
+        // 1. Load notes automatically when page loads
+        // -------------------------
+        window.addEventListener("load", function () {
+            const savedNotes = localStorage.getItem(STORAGE_KEY);
+
+            // If notes exist, show them in textarea
+            if (savedNotes) {
+                notesArea.value = savedNotes;
+            }
+        });
+
+        // -------------------------
+        // 2. Save Notes
+        // -------------------------
+        saveBtn.addEventListener("click", function () {
+            const text = notesArea.value.trim();  // Remove empty spaces
+
+            // Validation: Do NOT save empty notes
+            if (text === "") {
+                alert("Please enter some notes before saving!");
+                return;
+            }
+
+            // Save notes in localStorage
+            localStorage.setItem(STORAGE_KEY, text);
+            alert("Notes saved successfully!");
+        });
+
+        // -------------------------
+        // 3. Load Notes (button)
+        // -------------------------
+        loadBtn.addEventListener("click", function () {
+            const savedNotes = localStorage.getItem(STORAGE_KEY);
+
+            if (savedNotes) {
+                notesArea.value = savedNotes;
+            } else {
+                alert("No saved notes found!");
+            }
+        });
+
+        // -------------------------
+        // 4. Clear Notes
+        // -------------------------
+        clearBtn.addEventListener("click", function () {
+            localStorage.removeItem(STORAGE_KEY);   // Delete from localStorage
+            notesArea.value = "";                    // Clear textarea
+
+            alert("Notes cleared successfully!");
+        });
+    </script>
+
+</body>
+</html>
